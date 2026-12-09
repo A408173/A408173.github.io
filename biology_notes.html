@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document Viewer</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 16px;
+      background-color: #2c2c2c; /* Dark background makes white documents easier to read */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .document-container {
+      width: 100%;
+      max-width: 850px; /* Keeps pages readable on larger screens */
+      display: flex;
+      flex-direction: column;
+      gap: 20px; /* Space between each document page */
+    }
+    .page-card {
+      background: white;
+      border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+      width: 100%;
+    }
+    .page-header {
+      background-color: #f1f1f1;
+      color: #444;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: bold;
+      border-bottom: 1px solid #ddd;
+    }
+    .page-card img {
+      width: 100%;       /* Stretches to fit screen width cleanly */
+      height: auto;      /* Keeps original proportions without cutting anything off */
+      display: block;    /* Removes extra gap below image */
+    }
+  </style>
+</head>
+<body>
+<a href="Grade_10.html">← Go back</a>
+  <div class="document-container" id="documentViewer"></div>
+
+  <script>
+    const images = [
+      "83.jpg",
+      "85.jpg",
+      "86.jpg",
+      "87.jpg",
+      "88.jpg",
+      "89.jpg",
+      "90.jpg",
+      "91.jpg",
+      "92.jpg",
+      "93.jpg",
+      "94.jpg",
+      "95.jpg",
+      "96.jpg",
+       "97.jpg",
+      "98.jpg",
+      "99.jpg",
+      "100.jpg",
+      "101.jpg",
+      "102.jpg",
+      "102.jpg",
+      "103.jpg",
+      "104.jpg",
+      "105.jpg",
+      "106.jpg",
+      "107.jpg",
+      "108.jpg",
+      "109.jpg",
+      "110.jpg",
+      "111.jpg",
+      "112.jpg",
+      "114.jpg",
+      "115.jpg",
+      "116.jpg",
+      "117.jpg",
+      "118.jpg",
+      "119.jpg",
+      "120.jpg",
+      "121.jpg",
+      "122.jpg",
+      "123.jpg",
+      "124.jpg",
+      "125.jpg",
+      "126.jpg",
+      "127.jpg",
+      "128.jpg",
+      "129.jpg",
+      "130.jpg",
+      "131.jpg",
+      "132.jpg",
+      "133.jpg",
+      "134.jpg",
+      "135.jpg",
+      "136.jpg",
+      "137.jpg",
+      "138.jpg",
+      "139.jpg",
+      "140.jpg",
+      "141.jpg",
+      "142.jpg",
+      "143.jpg",
+      "144.jpg",
+      "145.jpg",
+      "146.jpg",
+      "147.jpg",
+      "148.jpg",
+      "149.jpg",
+      "150.jpg",
+      "151.jpg",
+      "152.jpg",
+      "153.jpg",
+      "154.jpg",
+      "155.jpg",
+      "156.jpg",
+      "157.jpg",
+      "158.jpg",
+      "159.jpg",
+      "160.jpg",
+      "161.jpg",
+      "162.jpg",
+      "163.jpg",
+      "164.jpg",
+      "165.jpg",
+      "166.jpg",
+      "167.jpg",
+      "168.jpg",
+      "169.jpg",
+      "170.jpg",
+      "171.jpg",
+      "172.jpg",
+      "173.jpg",
+      "174.jpg",
+      "175.jpg",
+      "176.jpg",
+    ];
+
+    const viewer = document.getElementById("documentViewer");
+
+    images.forEach((src, index) => {
+      // Create a card for each page
+      const card = document.createElement("div");
+      card.className = "page-card";
+
+      // Add a small page number label at the top of each photo
+      const header = document.createElement("div");
+      header.className = "page-header";
+      header.textContent = `Page ${index + 1} of ${images.length}`;
+
+      // Add the full image
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = `Document Page ${index + 1}`;
+      img.loading = "lazy"; // Loads smoothly as you scroll down
+
+      card.appendChild(header);
+      card.appendChild(img);
+      viewer.appendChild(card);
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!-- about.html -->
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - Terms & Conditions</title>
+  <link rel="stylesheet" href="style_2.css">
+</head>
+<body>
+  <h1>My Website</h1>
+  <nav>
+    <a href="contact_3.html">Home</a> |
+    <a href="about.html">About</a> |
+    <a href="services_2.html">Service</a> |
+    <a href="admin.html">Contact</a>
+  </nav>
+  <hr>
+
+  <h2>Project discription.</h2>
+  <p id="services_2Content">
+    <h1>More information from us.</h1> 
+       <p>Welcome to this new website, here you can access tones of videos.
+         Here you can watch all the videos that you like.
+         But before browsing make sure that you follow the terms and conditions
+         that are given.
+       </p>
+         <br>
+      <p>You can access the terms and conditions by pressing the link
+        below or by visiting the <b>ABOUT</b> tab.
+      </p>
+  </p>
+
+  <script type="module">
+    import { initializeApp } from "https://gstatic.com";
+    import { getFirestore, doc, onSnapshot } from "https://gstatic.com";
+
+    const firebaseConfig = { /* PASTE SAME CONFIG HERE */ };
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    onSnapshot(doc(db, "siteData", "main"), (docSnap) => {
+      if (docSnap.exists()) {
+        document.getElementById("aboutContent").innerText = docSnap.data().aboutText || "Default terms and conditions.";
+      }
+    });
+  </script>
+</body>
+</html>
+
