@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document Viewer</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 16px;
+      background-color: #2c2c2c; /* Dark background makes white documents easier to read */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .document-container {
+      width: 100%;
+      max-width: 850px; /* Keeps pages readable on larger screens */
+      display: flex;
+      flex-direction: column;
+      gap: 20px; /* Space between each document page */
+    }
+    .page-card {
+      background: white;
+      border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+      width: 100%;
+    }
+    .page-header {
+      background-color: #f1f1f1;
+      color: #444;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: bold;
+      border-bottom: 1px solid #ddd;
+    }
+    .page-card img {
+      width: 100%;       /* Stretches to fit screen width cleanly */
+      height: auto;      /* Keeps original proportions without cutting anything off */
+      display: block;    /* Removes extra gap below image */
+    }
+  </style>
+</head>
+<body>
+<a href="grade10.html">← Go back</a>
+  <div class="document-container" id="documentViewer"></div>
+
+  <script>
+    // 1. Add your image file names or URLs in order here
+    const images = [
+      "phy_1.jpg",
+      "phy_5.jpg",
+      "phy_6.jpg",
+      "phy_7.jpg",
+      "phy_8.jpg",
+      "phy_9.jpg",
+      "phy_10.jpg",
+      "phy_11.jpg",
+      "phy_12.jpg",
+      "phy_13.jpg",
+      "phy_14.jpg",
+      "phy_15.jpg",
+      "phy_16.jpg",
+       "phy_17.jpg",
+      "phy_18.jpg",
+      "phy_19.jpg",
+      "phy_20.jpg",
+      "phy_21.jpg",
+      "phy_22.jpg",
+      "phy_22.jpg",
+      "phy_23.jpg",
+      "phy_24.jpg",
+      "phy_25.jpg",
+      "pj_2.jpg",
+      "phy_27.jpg",
+      "phy_28.jpg",
+      "phy_29.jpg",
+      "phy-30.jpg",
+      "pj_3.jpg",
+      "phy_32.jpg",
+      "phy_33.jpg",
+      "phy_33.jpg",
+      "phy_34.jpg",
+      "phy_35.jpg",
+      "phy_36.jpg",
+      "phy_37.jpg",
+      "phy_38.jpg",
+      "phy_39.jpg",
+      "phy_40.jpg",
+      "phy_41.jpg",
+      "phy_42.jpg",
+      "phy_43.jpg",
+      "phy_44.jpg",
+      "phy_45.jpg",
+      "phy_46.jpg",
+      "phy_47.jpg",
+      "phy_48.jpg",
+      "phy_49.jpg",
+      "phy_50.jpg",
+      "phy_51.jpg",
+      "phy_52.jpg",
+      "phy_53.jpg",
+      "phy_54.jpg",
+      "phy_55.jpg",
+      "phy_56.jpg",
+      "phy_57.jpg",
+      "phy_58.jpg",
+      "phy_59.jpg",
+      "phy_60.jpg",
+      "phy_61.jpg",
+      "phy_62.jpg",
+      "phy_63.jpg",
+      "phy_64.jpg",
+      "phy_65.jpg",
+      "phy_66.jpg",
+      "phy_67.jpg",
+      "phy_68.jpg",
+      "phy_69.jpg",
+      "pj_7.jpg",
+      "phy_71.jpg",
+      "phy_72.jpg",
+      "phy_73.jpg",
+      "phy_74.jpg",
+      "phy_75.jpg",
+      "phy_76.jpg",
+      "phy_77.jpg",
+      "phy_78.jpg",
+      "phy_79.jpg",
+      "phy_80.jpg",
+      "phy_81.jpg",
+      "phy_82.jpg",
+      "phy_83.jpg",
+    ];
+
+    const viewer = document.getElementById("documentViewer");
+
+    images.forEach((src, index) => {
+      // Create a card for each page
+      const card = document.createElement("div");
+      card.className = "page-card";
+
+      // Add a small page number label at the top of each photo
+      const header = document.createElement("div");
+      header.className = "page-header";
+      header.textContent = `Page ${index + 1} of ${images.length}`;
+
+      // Add the full image
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = `Document Page ${index + 1}`;
+      img.loading = "lazy"; // Loads smoothly as you scroll down
+
+      card.appendChild(header);
+      card.appendChild(img);
+      viewer.appendChild(card);
+    });
+  </script>
+
+</body>
+</html>

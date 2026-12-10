@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document Viewer</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 16px;
+      background-color: #2c2c2c; /* Dark background makes white documents easier to read */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .document-container {
+      width: 100%;
+      max-width: 850px; /* Keeps pages readable on larger screens */
+      display: flex;
+      flex-direction: column;
+      gap: 20px; /* Space between each document page */
+    }
+    .page-card {
+      background: white;
+      border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+      width: 100%;
+    }
+    .page-header {
+      background-color: #f1f1f1;
+      color: #444;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: bold;
+      border-bottom: 1px solid #ddd;
+    }
+    .page-card img {
+      width: 100%;       /* Stretches to fit screen width cleanly */
+      height: auto;      /* Keeps original proportions without cutting anything off */
+      display: block;    /* Removes extra gap below image */
+    }
+  </style>
+</head>
+<body>
+<a href="grade10.html">← Go back</a>
+  <div class="document-container" id="documentViewer"></div>
+
+  <script>
+    // 1. Add your image file names or URLs in order here
+    const images = [
+      "mft_1.jpg",
+      "mft_2.jpg",
+      "mft_3.jpg",
+      "mft_4.jpg",
+      "mft_5.jpg",
+      "mft_6.jpg",
+      "mft_7.jpg",
+      "mft_8.jpg",
+      "mft_9.jpg",
+      "mft_10.jpg",
+      "mft_11.jpg",
+      "mft_12.jpg",
+      "mft_13.jpg",
+      "mft_14.jpg",
+      "mft_15.jpg",
+      "mft_16.jpg",
+      "mft_17.jpg",
+      "mft_18.jpg",
+      "mft_19.jpg",
+      "mft_20.jpg",
+      "mft_21.jpg",
+      "mft_22.jpg",
+      "mft_23.jpg", 
+    ];
+
+    const viewer = document.getElementById("documentViewer");
+
+    images.forEach((src, index) => {
+      // Create a card for each page
+      const card = document.createElement("div");
+      card.className = "page-card";
+
+      // Add a small page number label at the top of each photo
+      const header = document.createElement("div");
+      header.className = "page-header";
+      header.textContent = `Page ${index + 1} of ${images.length}`;
+
+      // Add the full image
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = `Document Page ${index + 1}`;
+      img.loading = "lazy"; // Loads smoothly as you scroll down
+
+      card.appendChild(header);
+      card.appendChild(img);
+      viewer.appendChild(card);
+    });
+  </script>
+
+</body>
+</html>
