@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 10 CBE STEM Quiz Portal — DR.9201</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #059669;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 48px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 16px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+    }
+
+    .nav-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.08rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #fff;
+      padding: 20px;
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.22);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: 1.42rem;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .panel h2 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+
+    .input-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .text-input,
+    select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .pill-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .subject-pill {
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .subject-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .strand-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .strand-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .strand-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      background: #fff;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.94;
+    }
+
+    .btn-secondary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .strand-tag {
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    .scenario-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: #1e293b;
+      margin-bottom: 12px;
+    }
+
+    .question-text {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .options-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 2px solid #e2e8f0;
+      background: #fff;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .option-btn.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+    }
+
+    .option-btn.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #7f1d1d;
+    }
+
+    .feedback-banner {
+      padding: 13px 15px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+    }
+
+    .feedback-banner.ok {
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      color: #065f46;
+    }
+
+    .feedback-banner.bad {
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .stat-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-num.good {
+      color: var(--accent);
+    }
+
+    .stat-num.bad {
+      color: var(--danger);
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .breakdown-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+
+    .breakdown-top {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+    }
+
+    .mini-bar {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-fill {
+      height: 100%;
+      background: var(--accent);
+    }
+
+    .advice-box {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 14px;
+      margin: 14px 0;
+      font-size: 0.92rem;
+      color: #78350f;
+    }
+
+    .review-card {
+      border-left: 4px solid var(--danger);
+      background: #fef2f2;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">DR.9201 CBE Quiz Portal</div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="grade10.html">Grade 10</a>
+        <a href="about.html">About</a>
+        <a href="contact_3.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">Kenyan CBE &bull; Grade 10 STEM</span>
+      <h1>Interactive Competency-Based Quiz</h1>
+      <p>
+        Type or pick your subjects (Physics, Chemistry, Biology), get instant one-on-one feedback after every question,
+        and receive a detailed performance report with areas for improvement.
+      </p>
+    </section>
+
+    <section class="panel" id="setupPanel">
+      <h2>1. Choose Your Subjects</h2>
+      <p class="sub">
+        Type the subjects you want to practice (for example: <strong>Physics, Chemistry</strong> or <strong>All</strong>),
+        or tap the subject pills below.
+      </p>
+
+      <div class="input-group">
+        <label for="subjectInput">Enter Subject(s):</label>
+        <input
+          type="text"
+          id="subjectInput"
+          class="text-input"
+          placeholder="e.g. Physics, Chemistry, Biology (or type All)"
+          value="Physics, Chemistry, Biology"
+        />
+        <div class="pill-row">
+          <button type="button" class="subject-pill active" data-sub="Physics">Physics</button>
+          <button type="button" class="subject-pill active" data-sub="Chemistry">Chemistry</button>
+          <button type="button" class="subject-pill active" data-sub="Biology">Biology</button>
+          <button type="button" class="subject-pill" data-sub="All">Select All</button>
+        </div>
+      </div>
+
+      <div class="strand-box">
+        <strong>CBE Grade 10 Strands Included:</strong>
+        <div class="strand-grid" id="strandPreview"></div>
+      </div>
+
+      <div class="input-group">
+        <label for="questionCount">Number of Questions:</label>
+        <select id="questionCount">
+          <option value="8">8 Questions (Quick Check)</option>
+          <option value="12">12 Questions (Standard Practice)</option>
+          <option value="16" selected>16 Questions (Full CBE Assessment)</option>
+        </select>
+      </div>
+
+      <button type="button" class="btn-primary" id="startQuizBtn">Start Interactive Quiz</button>
+    </section>
+
+    <section class="panel hidden" id="quizPanel">
+      <div class="quiz-meta">
+        <span id="qCounter">Question 1 of 16</span>
+        <span class="strand-tag" id="qStrandBadge">Physics &bull; Waves and Optics</span>
+        <span id="liveScore">Score: 0</span>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="quizProgress"></div>
+      </div>
+
+      <div class="scenario-box" id="qScenario"></div>
+      <div class="question-text" id="qText"></div>
+      <div class="options-list" id="qOptions"></div>
+      <div class="feedback-banner hidden" id="qFeedback"></div>
+
+      <button type="button" class="btn-secondary hidden" id="nextBtn">Next Question &rarr;</button>
+    </section>
+
+    <section class="panel hidden" id="resultPanel">
+      <h2>Your CBE Assessment Feedback</h2>
+      <p class="sub" id="overallRemark"></p>
+
+      <div class="score-grid">
+        <div class="stat-card">
+          <div class="stat-num" id="statPct">0%</div>
+          <div class="stat-label">Overall Score</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num good" id="statCorrect">0</div>
+          <div class="stat-label">Correct Answers</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num bad" id="statWrong">0</div>
+          <div class="stat-label">Wrong Answers</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="statGrade">-</div>
+          <div class="stat-label">CBE Performance Level</div>
+        </div>
+      </div>
+
+      <h3 style="margin: 14px 0 8px;">Performance by Subject &amp; Strand</h3>
+      <div id="breakdownList"></div>
+
+      <div class="advice-box" id="improvementBox"></div>
+
+      <div id="reviewSection"></div>
+
+      <button type="button" class="btn-primary" id="restartBtn" style="margin-top: 12px;">
+        Choose Another Subject or Retake Quiz
+      </button>
+    </section>
+  </main>
+
+  <script>
+    const questionBank = [
+      {
+        subject: "Physics",
+        strand: "Waves and Optics",
+        scenario: "During a Grade 10 practical, learners direct a ray of light from air into a rectangular glass block at an angle of incidence of 40 degrees and observe the ray bending towards the normal.",
+        question: "Why does the light ray bend towards the normal when entering the glass block?",
+        options: [
+          "Light travels slower in glass than in air because glass is optically denser.",
+          "Light increases its frequency when moving from air into glass.",
+          "Glass reflects all incident light rays internally at 40 degrees.",
+          "The wavelength of light increases inside optically denser media."
+        ],
+        answer: 0,
+        explanation: "Refraction occurs because light slows down when entering an optically denser medium, bending towards the normal."
+      },
+      {
+        subject: "Physics",
+        strand: "Waves and Optics",
+        scenario: "A student generates transverse water waves in a ripple tank with a frequency of 5 Hz. The distance between two successive crests is measured as 0.04 m.",
+        question: "What is the speed of the water waves in the ripple tank?",
+        options: [
+          "0.008 m/s",
+          "0.20 m/s",
+          "1.25 m/s",
+          "5.04 m/s"
+        ],
+        answer: 1,
+        explanation: "Using wave speed = frequency x wavelength: 5 Hz x 0.04 m = 0.20 m/s."
+      },
+      {
+        subject: "Physics",
+        strand: "Electricity and Magnetism",
+        scenario: "A technician connects a 12 V battery across a heating coil of resistance 4 ohms in a laboratory setup.",
+        question: "Calculate the electric current flowing through the coil and state how an ammeter should be connected to measure it.",
+        options: [
+          "3 A; connected in series with the coil",
+          "3 A; connected in parallel across the coil",
+          "48 A; connected in series with the coil",
+          "0.33 A; connected in parallel across the coil"
+        ],
+        answer: 0,
+        explanation: "By Ohm's Law, I = V / R = 12 V / 4 ohms = 3 A. An ammeter is connected in series."
+      },
+      {
+        subject: "Physics",
+        strand: "Electricity and Magnetism",
+        scenario: "Learners stroke a steel bar repeatedly in one direction using the North pole of a permanent bar magnet.",
+        question: "Which magnetic pole is formed at the end where the stroking magnet leaves the steel bar, and why is steel preferred for permanent magnets?",
+        options: [
+          "South pole; steel retains magnetism longer than soft iron",
+          "North pole; steel loses magnetism immediately when stroking stops",
+          "South pole; steel has zero magnetic domains",
+          "North pole; steel cannot be demagnetized by heating"
+        ],
+        answer: 0,
+        explanation: "In single-touch magnetization, the end where the magnet leaves gets the opposite pole (South), and steel retains magnetism well."
+      },
+      {
+        subject: "Physics",
+        strand: "Environmental and Space Physics",
+        scenario: "A rural health clinic in Kenya plans to install solar photovoltaic (PV) panels and a wind turbine to reduce reliance on diesel generators.",
+        question: "Which energy transformation occurs inside solar PV panels, and why are solar and wind classified as sustainable energy resources?",
+        options: [
+          "Solar energy to electrical energy; they are naturally replenished and emit no greenhouse gases during operation",
+          "Thermal energy to nuclear energy; they require fossil fuel combustion to start",
+          "Chemical energy to mechanical energy; they never vary with weather",
+          "Gravitational potential energy to sound energy; they are non-renewable"
+        ],
+        answer: 0,
+        explanation: "Solar PV cells convert light energy into electrical energy and draw on naturally replenished energy sources."
+      },
+      {
+        subject: "Physics",
+        strand: "Environmental and Space Physics",
+        scenario: "Observations of light from distant galaxies show a shift towards longer wavelengths (redshift), while Earth stays in a stable orbit around the Sun.",
+        question: "What does cosmological redshift indicate about the universe, and which force keeps Earth in orbit around the Sun?",
+        options: [
+          "The universe is expanding; gravitational attraction between the Sun and Earth",
+          "The universe is contracting; electrostatic repulsion",
+          "Galaxies are stationary; magnetic attraction from Earth's core",
+          "Stars are cooling rapidly; atmospheric air pressure"
+        ],
+        answer: 0,
+        explanation: "Redshift indicates distant galaxies are moving apart (expanding universe), while gravity holds planets in orbit."
+      },
+      {
+        subject: "Chemistry",
+        strand: "Periodicity",
+        scenario: "Element X has atomic number 11, while Element Y has atomic number 17. Both are found in Period 3 of the Periodic Table.",
+        question: "How do the atomic radius and metallic character change when moving across Period 3 from Element X to Element Y?",
+        options: [
+          "Atomic radius decreases and metallic character decreases",
+          "Atomic radius increases and metallic character increases",
+          "Atomic radius remains constant while metallic character increases",
+          "Atomic radius decreases while metallic character increases"
+        ],
+        answer: 0,
+        explanation: "Across Period 3, increasing nuclear charge pulls electrons closer (smaller radius) and reduces metallic character."
+      },
+      {
+        subject: "Chemistry",
+        strand: "Periodicity",
+        scenario: "Potassium (Group I) reacts much more vigorously with cold water than Lithium (Group I).",
+        question: "What explains the higher reactivity of Potassium compared to Lithium in Group I?",
+        options: [
+          "Potassium has more energy levels, so its outermost electron is further from the nucleus and lost more easily",
+          "Potassium has a smaller atomic radius than Lithium",
+          "Potassium gains seven electrons more easily than Lithium",
+          "Potassium has fewer protons in its nucleus than Lithium"
+        ],
+        answer: 0,
+        explanation: "Down Group I, atomic size increases, making it easier to lose the single outer electron."
+      },
+      {
+        subject: "Chemistry",
+        strand: "Acids and Bases",
+        scenario: "A student tests four household solutions using universal indicator: Solution A (pH 2), Solution B (pH 6), Solution C (pH 7), and Solution D (pH 13).",
+        question: "Which solution is a strong alkali, and what happens when it reacts with Solution A?",
+        options: [
+          "Solution D; a neutralization reaction occurs forming salt and water",
+          "Solution A; hydrogen gas is always evolved with carbon dioxide",
+          "Solution B; a precipitation reaction occurs without heat change",
+          "Solution C; the pH drops to 1"
+        ],
+        answer: 0,
+        explanation: "pH 13 is a strong alkali, and reacting an acid with a base/alkali is neutralization, producing salt and water."
+      },
+      {
+        subject: "Chemistry",
+        strand: "Acids and Bases",
+        scenario: "Dilute hydrochloric acid (HCl) is a strong acid, whereas ethanoic acid (CH3COOH) is a weak acid of the same molar concentration.",
+        question: "Why does dilute hydrochloric acid conduct electricity better than ethanoic acid of equal concentration?",
+        options: [
+          "HCl ionizes completely in water to produce a higher concentration of mobile hydrogen ions (H+)",
+          "Ethanoic acid does not contain any hydrogen atoms",
+          "HCl molecules remain completely unionized in aqueous solution",
+          "Ethanoic acid has a pH greater than 12"
+        ],
+        answer: 0,
+        explanation: "Strong acids ionize completely in water, giving more mobile ions to conduct electricity."
+      },
+      {
+        subject: "Chemistry",
+        strand: "Introduction to Salts",
+        scenario: "A learner wants to prepare pure, dry crystals of copper(II) sulphate in the school laboratory starting from dilute sulphuric(VI) acid.",
+        question: "Which reagent should be added in excess to warm dilute sulphuric(VI) acid, and why is excess solid used?",
+        options: [
+          "Copper(II) oxide or copper(II) carbonate; to ensure all the acid is completely neutralized",
+          "Pure copper metal; because copper displaces hydrogen rapidly from dilute acid",
+          "Sodium hydroxide solution; so excess alkali can be filtered off",
+          "Lead(II) sulphate; because it dissolves faster in cold acid"
+        ],
+        answer: 0,
+        explanation: "Adding excess insoluble base/carbonate neutralizes all acid completely and is removed by filtration."
+      },
+      {
+        subject: "Chemistry",
+        strand: "Introduction to Salts",
+        scenario: "When left exposed to air, anhydrous calcium chloride absorbs moisture and forms a solution, whereas washing soda crystals lose water of crystallization and turn into a white powder.",
+        question: "Which pair of terms accurately describes the behavior of anhydrous calcium chloride and washing soda respectively?",
+        options: [
+          "Deliquescent and efflorescent",
+          "Efflorescent and hygroscopic",
+          "Hygroscopic and deliquescent",
+          "Insoluble and neutral"
+        ],
+        answer: 0,
+        explanation: "Deliquescent substances absorb enough water from air to form a solution; efflorescent crystals lose water of crystallization."
+      },
+      {
+        subject: "Biology",
+        strand: "Anatomy and Physiology in Plants",
+        scenario: "A transverse section of a young dicotyledonous stem is stained and viewed under a light microscope, showing vascular bundles arranged in a ring.",
+        question: "Which tissue transports manufactured sugars from leaves to growing roots, and how does xylem differ structurally?",
+        options: [
+          "Phloem transports sugars; xylem consists of hollow, lignified dead cells for water transport and support",
+          "Xylem transports sugars; phloem has thick lignified walls with no cytoplasm",
+          "Cambium transports sugars; xylem transports starch granules downwards only",
+          "Epidermis transports sugars; phloem is made of dead tracheids"
+        ],
+        answer: 0,
+        explanation: "Phloem transports manufactured food (sugars), while lignified xylem vessels transport water and mineral salts and support the plant."
+      },
+      {
+        subject: "Biology",
+        strand: "Anatomy and Physiology in Plants",
+        scenario: "On a hot, windy, and dry afternoon, the rate of transpiration from a plant's leaves increases sharply before guard cells begin to close the stomata.",
+        question: "How do guard cells close the stomatal pore when the leaf loses excess water?",
+        options: [
+          "Guard cells lose water by osmosis, become flaccid, and their thicker inner walls straighten together",
+          "Guard cells absorb potassium ions rapidly and swell outwards",
+          "Guard cells divide by mitosis to block the pore",
+          "Cuticle wax melts and seals the spongy mesophyll"
+        ],
+        answer: 0,
+        explanation: "When guard cells lose water and become flaccid, their thicker inner walls pull together and close the stoma."
+      },
+      {
+        subject: "Biology",
+        strand: "Anatomy and Physiology in Animals",
+        scenario: "During exercise, a student's breathing rate and heart rate increase significantly while blood flows faster through the pulmonary artery and aorta.",
+        question: "How does blood in the pulmonary vein differ from blood in the pulmonary artery?",
+        options: [
+          "Pulmonary vein carries oxygenated blood from the lungs to the left atrium; pulmonary artery carries deoxygenated blood to the lungs",
+          "Pulmonary vein carries deoxygenated blood to the right ventricle; pulmonary artery carries oxygenated blood to the body",
+          "Both carry oxygenated blood under identical high pressure",
+          "Pulmonary vein has thicker muscular walls than the aorta"
+        ],
+        answer: 0,
+        explanation: "The pulmonary artery carries deoxygenated blood to the lungs, and the pulmonary vein returns oxygenated blood to the heart."
+      },
+      {
+        subject: "Biology",
+        strand: "Anatomy and Physiology in Animals",
+        scenario: "In the human small intestine (ileum), digested glucose and amino acids are absorbed into the bloodstream across finger-like projections called villi.",
+        question: "Which structural feature of the ileum directly maximizes the rate of nutrient absorption?",
+        options: [
+          "Thin one-cell-thick epithelium, dense capillary network, and microvilli increasing surface area",
+          "Thick waterproof keratin layer preventing diffusion",
+          "Absence of blood vessels so nutrients diffuse slowly into muscle",
+          "High concentration of hydrochloric acid inside the villi"
+        ],
+        answer: 0,
+        explanation: "Villi and microvilli increase surface area, while a thin lining and rich blood supply speed up absorption."
+      }
+    ];
+
+    const strandDirectory = {
+      Physics: [
+        "Waves and Optics",
+        "Electricity and Magnetism",
+        "Environmental and Space Physics"
+      ],
+      Chemistry: [
+        "Periodicity",
+        "Acids and Bases",
+        "Introduction to Salts"
+      ],
+      Biology: [
+        "Anatomy and Physiology in Plants",
+        "Anatomy and Physiology in Animals"
+      ]
+    };
+
+    const subjectInput = document.getElementById("subjectInput");
+    const strandPreview = document.getElementById("strandPreview");
+    const pills = document.querySelectorAll(".subject-pill");
+
+    function parseSelectedSubjects() {
+      const raw = subjectInput.value.toLowerCase();
+      if (raw.includes("all")) return ["Physics", "Chemistry", "Biology"];
+
+      const chosen = [];
+      if (raw.includes("phys")) chosen.push("Physics");
+      if (raw.includes("chem")) chosen.push("Chemistry");
+      if (raw.includes("bio")) chosen.push("Biology");
+      return chosen;
+    }
+
+    function syncPillsAndStrands() {
+      const selected = parseSelectedSubjects();
+      pills.forEach(pill => {
+        const sub = pill.dataset.sub;
+        if (sub === "All") {
+          pill.classList.toggle("active", selected.length === 3);
+        } else {
+          pill.classList.toggle("active", selected.includes(sub));
+        }
+      });
+
+      if (selected.length === 0) {
+        strandPreview.innerHTML = '<div style="color:#dc2626;font-size:0.86rem;">Type or select at least one subject: Physics, Chemistry, or Biology.</div>';
+        return;
+      }
+
+      let html = "";
+      selected.forEach(sub => {
+        strandDirectory[sub].forEach(strand => {
+          html += '<div class="strand-item"><strong>' + sub + ':</strong> <span>' + strand + '</span></div>';
+        });
+      });
+      strandPreview.innerHTML = html;
+    }
+
+    pills.forEach(pill => {
+      pill.addEventListener("click", () => {
+        const sub = pill.dataset.sub;
+        if (sub === "All") {
+          subjectInput.value = "Physics, Chemistry, Biology";
+          syncPillsAndStrands();
+          return;
+        }
+
+        let current = parseSelectedSubjects();
+        if (current.includes(sub)) {
+          current = current.filter(s => s !== sub);
+        } else {
+          current.push(sub);
+        }
+        subjectInput.value = current.join(", ");
+        syncPillsAndStrands();
+      });
+    });
+
+    subjectInput.addEventListener("input", syncPillsAndStrands);
+    syncPillsAndStrands();
+
+    let activeQuestions = [];
+    let currentIdx = 0;
+    let score = 0;
+    let wrongAnswers = [];
+    let strandStats = {};
+    let questionLocked = false;
+
+    function shuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = temp;
+      }
+      return copy;
+    }
+
+    document.getElementById("startQuizBtn").addEventListener("click", () => {
+      const chosenSubjects = parseSelectedSubjects();
+      if (chosenSubjects.length === 0) {
+        alert("Please enter or choose at least one subject (Physics, Chemistry, or Biology).");
+        return;
+      }
+
+      const pool = questionBank.filter(q => chosenSubjects.includes(q.subject));
+      const limit = Number(document.getElementById("questionCount").value);
+      activeQuestions = shuffle(pool).slice(0, Math.min(limit, pool.length));
+
+      currentIdx = 0;
+      score = 0;
+      wrongAnswers = [];
+      strandStats = {};
+
+      activeQuestions.forEach(q => {
+        const key = q.subject + " — " + q.strand;
+        if (!strandStats[key]) strandStats[key] = { total: 0, correct: 0 };
+        strandStats[key].total++;
+      });
+
+      document.getElementById("setupPanel").classList.add("hidden");
+      document.getElementById("resultPanel").classList.add("hidden");
+      document.getElementById("quizPanel").classList.remove("hidden");
+
+      renderQuestion();
+    });
+
+    function renderQuestion() {
+      questionLocked = false;
+      const q = activeQuestions[currentIdx];
+      const total = activeQuestions.length;
+
+      document.getElementById("qCounter").textContent = "Question " + (currentIdx + 1) + " of " + total;
+      document.getElementById("qStrandBadge").textContent = q.subject + " • " + q.strand;
+      document.getElementById("liveScore").textContent = "Score: " + score;
+      document.getElementById("quizProgress").style.width = ((currentIdx / total) * 100) + "%";
+
+      document.getElementById("qScenario").textContent = q.scenario;
+      document.getElementById("qText").textContent = q.question;
+
+      const fb = document.getElementById("qFeedback");
+      fb.classList.add("hidden");
+      fb.className = "feedback-banner hidden";
+
+      const nextBtn = document.getElementById("nextBtn");
+      nextBtn.classList.add("hidden");
+      nextBtn.textContent = currentIdx === total - 1 ? "View Final Report →" : "Next Question →";
+
+      const optionsDiv = document.getElementById("qOptions");
+      const letters = ["A", "B", "C", "D"];
+      optionsDiv.innerHTML = q.options
+        .map((opt, idx) => '<button type="button" class="option-btn" data-idx="' + idx + '"><strong>' + letters[idx] + '.</strong> ' + opt + '</button>')
+        .join("");
+
+      optionsDiv.querySelectorAll(".option-btn").forEach(btn => {
+        btn.addEventListener("click", () => handleAnswer(Number(btn.dataset.idx)));
+      });
+    }
+
+    function handleAnswer(chosenIdx) {
+      if (questionLocked) return;
+      questionLocked = true;
+
+      const q = activeQuestions[currentIdx];
+      const buttons = document.querySelectorAll(".option-btn");
+      buttons.forEach(b => {
+        b.disabled = true;
+      });
+
+      buttons[q.answer].classList.add("correct");
+
+      const fb = document.getElementById("qFeedback");
+      fb.classList.remove("hidden");
+
+      const key = q.subject + " — " + q.strand;
+
+      if (chosenIdx === q.answer) {
+        score++;
+        strandStats[key].correct++;
+        fb.classList.add("ok");
+        fb.innerHTML = "<strong>Correct!</strong> " + q.explanation;
+      } else {
+        buttons[chosenIdx].classList.add("wrong");
+        fb.classList.add("bad");
+        fb.innerHTML = "<strong>Incorrect.</strong> Correct answer: <strong>" + q.options[q.answer] + "</strong>.<br>" + q.explanation;
+        wrongAnswers.push({
+          subject: q.subject,
+          strand: q.strand,
+          question: q.question,
+          yourAnswer: q.options[chosenIdx],
+          correctAnswer: q.options[q.answer],
+          explanation: q.explanation
+        });
+      }
+
+      document.getElementById("liveScore").textContent = "Score: " + score;
+      document.getElementById("quizProgress").style.width = (((currentIdx + 1) / activeQuestions.length) * 100) + "%";
+      document.getElementById("nextBtn").classList.remove("hidden");
+    }
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      currentIdx++;
+      if (currentIdx < activeQuestions.length) {
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    });
+
+    function showResults() {
+      document.getElementById("quizPanel").classList.add("hidden");
+      document.getElementById("resultPanel").classList.remove("hidden");
+
+      const total = activeQuestions.length;
+      const wrongCount = total - score;
+      const pct = Math.round((score / total) * 100);
+
+      document.getElementById("statPct").textContent = pct + "%";
+      document.getElementById("statCorrect").textContent = score;
+      document.getElementById("statWrong").textContent = wrongCount;
+
+      let cbeLevel = "Below Expectation";
+      let remark = "Keep practicing! Review the strands highlighted below and try again.";
+      if (pct >= 80) {
+        cbeLevel = "Exceeding Expectation";
+        remark = "Outstanding mastery of Grade 10 CBE concepts!";
+      } else if (pct >= 60) {
+        cbeLevel = "Meeting Expectation";
+        remark = "Solid work! A little targeted revision on weak strands will push you even higher.";
+      } else if (pct >= 40) {
+        cbeLevel = "Approaching Expectation";
+        remark = "Good effort—focus on the areas of improvement listed below.";
+      }
+
+      document.getElementById("statGrade").textContent = cbeLevel;
+      document.getElementById("overallRemark").textContent = remark;
+
+      const breakdownDiv = document.getElementById("breakdownList");
+      const weakStrands = [];
+      let breakdownHtml = "";
+
+      Object.entries(strandStats).forEach(([label, stat]) => {
+        const sPct = Math.round((stat.correct / stat.total) * 100);
+        if (sPct < 70) weakStrands.push(label + " (" + sPct + "%)");
+
+        breakdownHtml +=
+          '<div class="breakdown-item">' +
+            '<div class="breakdown-top">' +
+              '<span>' + label + '</span>' +
+              '<span>' + stat.correct + '/' + stat.total + ' (' + sPct + '%)</span>' +
+            '</div>' +
+            '<div class="mini-bar">' +
+              '<div class="mini-fill" style="width:' + sPct + '%; background:' + (sPct >= 70 ? '#059669' : '#d97706') + '"></div>' +
+            '</div>' +
+          '</div>';
+      });
+      breakdownDiv.innerHTML = breakdownHtml;
+
+      const impBox = document.getElementById("improvementBox");
+      if (weakStrands.length === 0) {
+        impBox.innerHTML = "<strong>Areas of Improvement:</strong> None needed right now—you scored 70% or above across every tested strand! Challenge yourself with more questions or another subject.";
+      } else {
+        impBox.innerHTML = "<strong>Priority Areas for Improvement:</strong> Focus your next study session on <strong>" + weakStrands.join(", ") + "</strong>. Re-read your Grade 10 notes on those sub-strands and retake the quiz to verify improvement.";
+      }
+
+      const reviewDiv = document.getElementById("reviewSection");
+      if (wrongAnswers.length === 0) {
+        reviewDiv.innerHTML = "";
+      } else {
+        reviewDiv.innerHTML =
+          '<h3 style="margin: 14px 0 8px;">Questions to Review (' + wrongAnswers.length + ')</h3>' +
+          wrongAnswers
+            .map(w =>
+              '<div class="review-card">' +
+                '<div><strong>[' + w.subject + ' — ' + w.strand + ']</strong> ' + w.question + '</div>' +
+                '<div style="margin-top:4px;">Your answer: <strong>' + w.yourAnswer + '</strong></div>' +
+                '<div>Correct answer: <strong>' + w.correctAnswer + '</strong></div>' +
+                '<div style="margin-top:4px; color:#334155;"><em>Why:</em> ' + w.explanation + '</div>' +
+              '</div>'
+            )
+            .join("");
+      }
+    }
+
+    document.getElementById("restartBtn").addEventListener("click", () => {
+      document.getElementById("resultPanel").classList.add("hidden");
+      document.getElementById("setupPanel").classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>
