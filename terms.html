@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms — DR.9201</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --accent: #059669;
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 48px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 16px;
+    }
+
+    .nav-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand { font-weight: 800; font-size: 1.05rem; }
+
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 16px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    h1, h2 { margin-bottom: 8px; }
+    h1 { font-size: 1.4rem; }
+    h2 { font-size: 1.15rem; color: var(--primary); }
+    .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 14px; }
+
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .mini-card h3 { font-size: 0.98rem; margin-bottom: 4px; }
+    .mini-card p { font-size: 0.88rem; color: var(--muted); }
+
+    /* COLLAPSIBLE TERMS */
+    details {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+
+    summary {
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    details p, details ul {
+      margin-top: 8px;
+      font-size: 0.92rem;
+      color: #334155;
+    }
+
+    details ul { padding-left: 18px; }
+    details li { margin-bottom: 5px; }
+
+    /* CONTACT BUTTONS & FORM */
+    .contact-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .action-btn {
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #fff;
+      background: var(--primary);
+    }
+
+    .action-btn.wa { background: var(--accent); }
+    .action-btn.sms { background: #334155; }
+
+    .form-group { margin-bottom: 12px; }
+    label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 5px; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .submit-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">DR.9201 CBE Hub</div>
+      <nav class="nav-links">
+        <a href="contact_3.html">Home</a>
+        <a href="about_2.html">About</a>
+        <a href="terms.html">services</a>
+        <a href="admin_1.html">Admin</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <!-- TERMS & CONDITIONS SECTION -->
+    <section class="panel" id="terms">
+      <h2>Terms and Conditions</h2>
+      <p class="sub">Last Updated: December 8, 2026 — Tap any section to read.</p>
+
+      <details open>
+        <summary>1. Who Can Use This Website</summary>
+        <ul>
+          <li><strong>Target Audience:</strong> Designed specifically for high school learners, educators, and parents.</li>
+          <li><strong>Parental Permission:</strong> If you are under 18, confirm you have your parent's or guardian's permission to use the site.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>2. Educational Purpose & Disclaimer</summary>
+        <ul>
+          <li><strong>Study Aid Only:</strong> Notes, quizzes, formulas, videos, and materials are provided for general study purposes only.</li>
+          <li><strong>No Grade Guarantees:</strong> Always double-check important facts with your teachers and official textbooks.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>3. Academic Integrity (No Cheating)</summary>
+        <ul>
+          <li>Use resources to learn and practice—not to cheat on tests, quizzes, or graded assignments.</li>
+          <li>Follow your own school's rules regarding academic honesty.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>4. Acceptable Behavior</summary>
+        <ul>
+          <li>No bullying, rude or discriminatory posts, spam, or unsafe links.</li>
+          <li>Do not attempt to hack, disrupt, or misuse the site, and avoid sharing private details publicly.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>5. Intellectual Property (Copyright)</summary>
+        <ul>
+          <li><strong>Our Content:</strong> Original text, graphics, logos, code, and guides belong to DR.9201 unless stated otherwise.</li>
+          <li><strong>Personal Use:</strong> View, download, or print for personal, non-commercial study—do not sell or re-upload as your own.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>6. Links, Liability, Changes & Contact</summary>
+        <p>
+          External links are outside our control. The site is provided "as is" without warranties, and terms may be
+          updated with a new date as new features or subjects arrive. Questions or error reports can be sent to
+          <strong>adamsodemba45@gmail.com</strong> (confirm which email address you want to keep across all pages).
+        </p>
+      </details>
+    </section>
+</body>
+</html>

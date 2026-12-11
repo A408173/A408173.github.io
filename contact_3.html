@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DR.9201 CBE Learning Hub</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --accent: #059669;
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 40px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 16px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .nav-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      color: #fff;
+      padding: 20px;
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: 1.45rem;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .grade-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Grade buttons styled cleanly and easy to tap */
+    .grade-btn {
+      display: inline-block;
+      text-decoration: none;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .grade-btn:hover {
+      opacity: 0.92;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 200px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #fff;
+      font-size: 0.95rem;
+    }
+
+    .search-input::placeholder {
+      color: #94a3b8;
+    }
+
+    .open-match-btn {
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Search results list */
+    .search-results {
+      margin-top: 10px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .result-item {
+      background: #ffffff;
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .result-item a {
+      text-decoration: none;
+      background: var(--primary);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">DR.9201 CBE Hub</div>
+      <nav class="nav-links">
+        <a href="update.html">Home</a>
+        <a href="about_2.html">About</a>
+        <a href="terms.html">Services</a>
+        <a href="admin_1.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">100% Free • Works Offline</span>
+      <h1>CBE Learning Hub by DR.9201</h1>
+      <p>Tap a grade button to open that grade's HTML page, or type in the search box to find and open a page.</p>
+
+      <div class="controls">
+        <!-- 1. GRADE BUTTONS THAT OPEN YOUR HTML FILES -->
+        <div class="grade-pills">
+          <a class="grade-btn" href="grade10.html" data-file="grade10.html">Grade 10</a>
+          <a class="grade-btn" href="grade11.html" data-file="grade11.html" data-coming-soon="true">Grade 11</a>
+          <a class="grade-btn" href="grade12.html" data-file="grade12.html" data-coming-soon="true">Grade 12</a>
+        </div>
+
+
+        <!-- 2. SEARCH BAR THAT FINDS & OPENS FILES -->
+        <div class="search-row">
+          <input
+            type="text"
+            id="searchBox"
+            class="search-input"
+            placeholder="Type grade, subject, or page (e.g. Grade 10, Physics, About)..."
+          />
+          <button type="button" class="open-match-btn" id="openTopMatch">Open Match</button>
+        </div>
+
+        <div class="search-results" id="searchResults"></div>
+      </div>
+    </section>
+        <section class="card" id="upcomingGradesCard">
+      <h2>Grade 11 &amp; Grade 12 Materials</h2>
+      <p>
+        <strong>Coming Soon:</strong> Grade 11 and Grade 12 materials and resources have not been uploaded yet.
+        They will be added soon—Grade 10 materials are available first.
+      </p>
+    </section>
+
+
+    <section class="card">
+      <h2>How Your Files Connect</h2>
+      <p>
+        Each grade button and search result points directly to an HTML file in your project folder.
+        Update the filenames in the script below whenever you name or rename a page.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    // ADD YOUR ACTUAL HTML FILENAMES HERE
+    const searchableFiles = [
+      { title: "Grade 10 Portal", keywords: "grade 10 g10 senior school stem", file: "grade10.html" },
+      { title: "Grade 11 Portal", keywords: "grade 11 g11 senior school", file: "grade11.html" },
+      { title: "Grade 12 Portal", keywords: "grade 12 g12 senior school", file: "grade12.html" },
+      { title: "Physics Notes & Exams", keywords: "physics grade 10 science notes exams", file: "physics_notes.html" },
+      { title: "Chemistry Notes & Exams", keywords: "chemistry grade 10 science notes exams", file: "chemistry_notes.html" },
+      { title: "Biology Notes & Exams", keywords: "biology grade 10 science notes exams", file: "biology_notes.html" },
+      { title: "Mathematics Formulas & Exams", keywords: "maths math mathematics formulas exams", file: "math_formulas.html" },
+      { title: "About & Terms", keywords: "about terms conditions cbe kenya", file: "about.html" },
+      { title: "Admin & Contact", keywords: "admin contact email whatsapp sms", file: "admin.html" }
+    ];
+
+    const searchBox = document.getElementById("searchBox");
+    const searchResults = document.getElementById("searchResults");
+    const openTopMatchBtn = document.getElementById("openTopMatch");
+
+    function getMatches(query) {
+      const q = query.toLowerCase().trim();
+      if (!q) return [];
+      return searchableFiles.filter(
+        item =>
+          item.title.toLowerCase().includes(q) ||
+          item.keywords.toLowerCase().includes(q) ||
+          item.file.toLowerCase().includes(q)
+      );
+    }
+
+    function renderSearchResults() {
+      const matches = getMatches(searchBox.value);
+      const q = searchBox.value.trim();
+
+      if (!q) {
+        searchResults.innerHTML = "";
+        return;
+      }
+
+      if (matches.length === 0) {
+        searchResults.innerHTML = `<div class="result-item"><span>No matching HTML page found for "${q}".</span></div>`;
+        return;
+      }
+
+      searchResults.innerHTML = matches
+        .map(
+          item => `
+            <div class="result-item">
+              <div>
+                <strong>${item.title}</strong>
+                <div style="font-size: 0.8rem; color: #64748b;">${item.file}</div>
+              </div>
+              <a href="${item.file}">Open</a>
+            </div>
+          `
+        )
+        .join("");
+    }
+
+    function openFirstMatch() {
+      const matches = getMatches(searchBox.value);
+      if (matches.length > 0) {
+        window.location.href = matches[0].file;
+      } else {
+        alert("No matching page found. Check your spelling or update searchableFiles in the code.");
+      }
+    }
+
+    searchBox.addEventListener("input", renderSearchResults);
+
+    // Pressing Enter in the search box opens the top matching HTML file
+    searchBox.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        openFirstMatch();
+      }
+    });
+
+    openTopMatchBtn.addEventListener("click", openFirstMatch);
+      document.querySelectorAll('.grade-btn[data-coming-soon="true"]').forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        const gradeName = btn.textContent.trim();
+        alert(
+          gradeName +
+            " materials and resources have not been uploaded yet. They will be uploaded soon—please check back later or open Grade 10."
+        );
+      });
+    });
+
+  </script>
+</body>
+</html>
