@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CBE Study Video Library</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      line-height: 1.5;
+      padding: 16px 14px 60px;
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    header h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    header p {
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+
+    .controls {
+      background: #1e293b;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid #334155;
+      margin-bottom: 18px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    #searchInput {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 9px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    #searchInput:focus {
+      border-color: #38bdf8;
+    }
+
+    .action-btn {
+      padding: 0 14px;
+      border-radius: 9px;
+      border: 1px solid #475569;
+      background: #334155;
+      color: #f8fafc;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #cbd5e1;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: #38bdf8;
+      color: #0f172a;
+      border-color: #38bdf8;
+    }
+
+    .stats {
+      width: 100%;
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #38bdf8;
+    }
+
+    .badge.g10 {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+    }
+
+    .badge.g11 {
+      background: rgba(139, 92, 246, 0.2);
+      color: #c4b5fd;
+    }
+
+    .badge.math {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+    }
+
+    .card h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .strand {
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .watch-btn {
+      display: block;
+      text-align: center;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #ef4444;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .watch-btn.alt {
+      background: #334155;
+      color: #f1f5f9;
+      font-size: 0.84rem;
+      padding: 8px 12px;
+    }
+
+    .copy-btn {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 7px;
+      border: 1px solid #475569;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: #94a3b8;
+      grid-column: 1 / -1;
+      background: #1e293b;
+      border-radius: 12px;
+      border: 1px dashed #475569;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>CBE Study Video Library by DR.9201</h1>
+      <p>Type a topic below or filter by subject, then tap Watch.</p>
+    </header>
+
+    <div class="controls">
+      <div class="search-row">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search topic (e.g. Waves, Mole, Matrices, Diodes)..."
+          oninput="render()"
+          onkeyup="render()"
+          onchange="render()"
+        />
+        <button class="action-btn" type="button" onclick="clearSearch()">Clear</button>
+      </div>
+
+      <div class="filters">
+        <button class="filter-btn active" type="button" onclick="setFilter('All', this)">All</button>
+        <button class="filter-btn" type="button" onclick="setFilter('Physics', this)">Physics</button>
+        <button class="filter-btn" type="button" onclick="setFilter('Chemistry', this)">Chemistry</button>
+        <button class="filter-btn" type="button" onclick="setFilter('Biology', this)">Biology</button>
+        <button class="filter-btn" type="button" onclick="setFilter('Mathematics', this)">Mathematics</button>
+        <div class="stats" id="statsLabel">Loading topics...</div>
+      </div>
+    </div>
+
+    <div class="grid" id="videoGrid"></div>
+  </div>
+
+  <script>
+    var topics = [
+      // Grade 10 Physics
+      {
+        topic: "Waves and Optics",
+        subject: "Physics",
+        level: "Grade 10 CBE",
+        strand: "Waves & Optics",
+        links: [
+          { label: "Watch Video 1", url: "https://www.youtube.com/watch?v=M6LEldcIvws" },
+          { label: "Watch Video 2 (EM & Optics)", url: "https://www.youtube.com/watch?v=74sukpYOQsI" }
+        ]
+      },
+      {
+        topic: "Electricity and Magnetism",
+        subject: "Physics",
+        level: "Grade 10 CBE",
+        strand: "Electricity & Magnetism",
+        links: [
+          { label: "Watch Video 1", url: "https://www.youtube.com/watch?v=SawdoFDanQg" },
+          { label: "Watch Video 2", url: "https://www.youtube.com/watch?v=jXRIHkD-mek" }
+        ]
+      },
+      {
+        topic: "Environmental and Space Physics",
+        subject: "Physics",
+        level: "Grade 10 CBE",
+        strand: "Environmental & Space Physics",
+        links: [
+          { label: "Watch Video 1", url: "https://www.youtube.com/watch?v=nOCHSlmgJtQ" },
+          { label: "Watch Video 2", url: "https://www.youtube.com/watch?v=AQsrHXEAFXw" }
+        ]
+      },
+
+      // Grade 10 Chemistry
+      {
+        topic: "Periodicity",
+        subject: "Chemistry",
+        level: "Grade 10 CBE",
+        strand: "Inorganic Chemistry",
+        links: [
+          { label: "Watch Video 1", url: "https://www.youtube.com/watch?v=vVXTIcMCYIY" },
+          { label: "Watch Video 2", url: "https://www.youtube.com/watch?v=kOFIEfK3n_U" }
+        ]
+      },
+      {
+        topic: "Acids, Bases and Introduction to Salts",
+        subject: "Chemistry",
+        level: "Grade 10 CBE",
+        strand: "Acids, Bases & Salts",
+        links: [
+          { label: "Watch Video 1", url: "https://www.youtube.com/watch?v=GsHMDyR8a9k" },
+          { label: "Watch Video 2", url: "https://www.youtube.com/watch?v=8QoBtDeREW0" }
+        ]
+      },
+
+      // Grade 10 Biology
+      {
+        topic: "Anatomy and Physiology in Plants",
+        subject: "Biology",
+        level: "Grade 10 CBE",
+        strand: "Plant Biology",
+        links: [
+          { label: "Watch Video 1", url: "https://www.youtube.com/watch?v=ISKwfHOEoQY" },
+          { label: "Watch Video 2", url: "https://www.youtube.com/watch?v=rv8njGBdwZk" }
+        ]
+      },
+      {
+        topic: "Anatomy and Physiology in Animals",
+        subject: "Biology",
+        level: "Grade 10 CBE",
+        strand: "Animal Biology",
+        links: [
+          { label: "Watch Video 1", url: "https://www.youtube.com/watch?v=se5Bjb_V6ws" },
+          { label: "Watch Video 2", url: "https://www.youtube.com/watch?v=xBXO--js5Eg" }
+        ]
+      },
+
+      // Mathematics
+      {
+        topic: "Quadratic Expression and Equations",
+        subject: "Mathematics",
+        level: "Senior Math",
+        strand: "Algebra",
+        links: [
+          { label: "Watch Video", url: "https://www.youtube.com/watch?v=jsmq1Ur9Szs" }
+        ]
+      },
+      {
+        topic: "Irrational Numbers",
+        subject: "Mathematics",
+        level: "Senior Math",
+        strand: "Numbers & Surds",
+        links: [
+          { label: "Watch Video", url: "https://www.youtube.com/watch?v=GupzujexBFA" }
+        ]
+      },
+      {
+        topic: "Linear Inequalities",
+        subject: "Mathematics",
+        level: "Senior Math",
+        strand: "Algebra",
+        links: [
+          { label: "Watch Video", url: "https://www.youtube.com/watch?v=WZmMHZseee4" }
+        ]
+      },
+      {
+        topic: "Logarithms 2",
+        subject: "Mathematics",
+        level: "Senior Math",
+        strand: "Algebra & Indices",
+        links: [
+          { label: "Watch Video 1", url: "https://www.youtube.com/watch?v=kqVpPSzkTYA&vl=en" },
+          { label: "Watch Video 2", url: "https://www.youtube.com/watch?v=fHTI9IxTLCE" }
+        ]
+      },
+      {
+        topic: "Formulae and Variation",
+        subject: "Mathematics",
+        level: "Senior Math",
+        strand: "Algebra",
+        links: [
+          { label: "Watch Video", url: "https://www.youtube.com/watch?v=RngnVSVgEO8" }
+        ]
+      },
+      {
+        topic: "Sequences and Series",
+        subject: "Mathematics",
+        level: "Senior Math",
+        strand: "Algebra",
+        links: [
+          { label: "Watch Video", url: "https://www.youtube.com/watch?v=XZJdyPkCxuE" }
+        ]
+      },
+      {
+        topic: "Matrices",
+        subject: "Mathematics",
+        level: "Senior Math",
+        strand: "Algebra & Transformations",
+        links: [
+          { label: "Watch Video 1", url: "https://www.youtube.com/watch?v=Ag1arLzxy2k" },
+          { label: "Watch Video 2", url: "https://www.youtube.com/watch?v=ZFVFtVbeerI" }
+        ]
+      },
+      {
+        topic: "Approximation and Errors",
+        subject: "Mathematics",
+        level: "Senior Math",
+        strand: "Numbers & Measurement",
+        links: [
+          { label: "Watch Video", url: "https://www.youtube.com/watch?v=0GE6QriOuZo" }
+        ]
+      },
+      {
+        topic: "Angle Properties of a Circle",
+        subject: "Mathematics",
+        level: "Senior Math",
+        strand: "Geometry",
+        links: [
+          { label: "Watch Video", url: "https://www.youtube.com/watch?v=OKKzw4AwZ30" }
+        ]
+      },
+      {
+        topic: "Commercial Arithmetic",
+        subject: "Mathematics",
+        level: "Senior Math",
+        strand: "Financial Mathematics",
+        links: [
+          { label: "Watch Video", url: "https://www.youtube.com/watch?v=rEmy5iDfNPY" }
+        ]
+      },
+      {
+        topic: "Circle Chords and Tangents",
+        subject: "Mathematics",
+        level: "Senior Math",
+        strand: "Geometry",
+        links: [
+          { label: "Watch Video", url: "https://www.youtube.com/watch?v=jKWcz0iyMII" }
+        ]
+      },
+      {
+        topic: "Trigonometry 2",
+        subject: "Mathematics",
+        level: "Senior Math",
+        strand: "Trigonometry",
+        links: [
+          { label: "Watch Video", url: "https://www.youtube.com/watch?v=PUB0TaZ7bhA&vl=en" }
+        ]
+      },
+      {
+        topic: "Graphical Methods",
+        subject: "Mathematics",
+        level: "Senior Math",
+        strand: "Graphs & Equations",
+        links: [
+          { label: "Watch Video", url: "https://www.youtube.com/watch?v=TIKsDpHTW6A" }
+        ]
+      },
+      {
+        topic: "Permutations and Combinations",
+        subject: "Mathematics",
+        level: "Senior Math",
+        strand: "Combinatorics",
+        links: [
+          { label: "Watch Video 1", url: "https://www.youtube.com/watch?v=XJnIdRXUi7A" },
+          { label: "Watch Video 2", url: "https://www.youtube.com/watch?v=_LTVRDqUKA4" }
+        ]
+      },
+      {
+        topic: "Probability 2",
+        subject: "Mathematics",
+        level: "Senior Math",
+        strand: "Probability & Statistics",
+        links: [
+          { label: "Watch Video", url: "https://www.youtube.com/watch?v=YTWM4aOqVwM" }
+        ]
+      },
+      {
+        topic: "Functions",
+        subject: "Mathematics",
+        level: "Senior Math",
+        strand: "Relations & Functions",
+        links: [
+          { label: "Watch Video", url: "https://www.youtube.com/watch?v=9m7cBjRvVOw" }
+        ]
+      },
+      {
+        topic: "Differentiation 1",
+        subject: "Mathematics",
+        level: "Senior Math",
+        strand: "Calculus",
+        links: [
+          { label: "Watch Video", url: "https://www.youtube.com/watch?v=vcHdp4n4kiw" }
+        ]
+      },
+
+      // Grade 11 Chemistry
+      {
+        topic: "The Mole",
+        subject: "Chemistry",
+        level: "Grade 11 CBE",
+        strand: "Inorganic & Physical Chemistry",
+        links: [
+          { label: "Watch Video 1 (CBE Lesson)", url: "https://www.youtube.com/watch?v=H9Q5ccCmHCA" },
+          { label: "Watch Video 2", url: "https://www.youtube.com/watch?v=EowJsC7phzw" }
+        ]
+      },
+      {
+        topic: "Non-metals",
+        subject: "Chemistry",
+        level: "Grade 11 CBE",
+        strand: "Inorganic & Physical Chemistry",
+        links: [
+          { label: "Watch Video", url: "https://www.youtube.com/watch?v=DOB_fJO6-uA" }
+        ]
+      },
+      {
+        topic: "Salts",
+        subject: "Chemistry",
+        level: "Grade 11 CBE",
+        strand: "Inorganic & Physical Chemistry",
+        links: [
+          { label: "Watch Video 1", url: "https://www.youtube.com/watch?v=WnAKhtnJjz0" },
+          { label: "Watch Video 2 (Soluble Salts)", url: "https://www.youtube.com/watch?v=lpM_VCMPFug" }
+        ]
+      },
+      {
+        topic: "Gas Laws",
+        subject: "Chemistry",
+        level: "Grade 11 CBE",
+        strand: "Inorganic & Physical Chemistry",
+        links: [
+          { label: "Watch Video 1", url: "https://www.youtube.com/watch?v=v5bHIA5xeMM" },
+          { label: "Watch Video 2", url: "https://www.youtube.com/watch?v=TrrItQLMLvI" }
+        ]
+      },
+      {
+        topic: "Reaction Rates",
+        subject: "Chemistry",
+        level: "Grade 11 CBE",
+        strand: "Inorganic & Physical Chemistry",
+        links: [
+          { label: "Watch Video", url: "https://www.youtube.com/watch?v=HaQm4pNMZug" }
+        ]
+      },
+      {
+        topic: "Hydrocarbons",
+        subject: "Chemistry",
+        level: "Grade 11 CBE",
+        strand: "Organic Chemistry",
+        links: [
+          { label: "Watch Video 1", url: "https://www.youtube.com/watch?v=Sfm3eHe57PU" },
+          { label: "Watch Video 2 (Nomenclature)", url: "https://www.youtube.com/watch?v=S6UG_JZYyFI" }
+        ]
+      },
+
+      // Grade 11 Biology
+      {
+        topic: "Taxonomy 1",
+        subject: "Biology",
+        level: "Grade 11 CBE",
+        strand: "Strand 1.0: Cell Biology & Biodiversity",
+        links: [
+          { label: "Watch Video 1 (CBE Lesson)", url: "https://www.youtube.com/watch?v=aKPsUo_yr0I" },
+          { label: "Watch Video 2", url: "https://www.youtube.com/watch?v=wivG5qNkmYg" }
+        ]
+      },
+      {
+        topic: "Ecology",
+        subject: "Biology",
+        level: "Grade 11 CBE",
+        strand: "Strand 1.0: Cell Biology & Biodiversity",
+        links: [
+          { label: "Watch Video", url: "https://www.youtube.com/watch?v=_Uzl2tYcy58" }
+        ]
+      },
+      {
+        topic: "Taxonomy 2",
+        subject: "Biology",
+        level: "Grade 11 CBE",
+        strand: "Strand 1.0: Cell Biology & Biodiversity",
+        links: [
+          { label: "Watch Video", url: "https://www.youtube.com/watch?v=BkUxxIlamyE" }
+        ]
+      },
+      {
+        topic: "Cell Division",
+        subject: "Biology",
+        level: "Grade 11 CBE",
+        strand: "Strand 1.0: Cell Biology & Biodiversity",
+        links: [
+          { label: "Watch Video 1 (Mitosis vs Meiosis)", url: "https://www.youtube.com/watch?v=GHIlA76-h3c" },
+          { label: "Watch Video 2 (Mitosis)", url: "https://www.youtube.com/watch?v=2cG7DN_1avs" }
+        ]
+      },
+      {
+        topic: "Reproduction in Plants",
+        subject: "Biology",
+        level: "Grade 11 CBE",
+        strand: "Strand 2.0: Anatomy & Physiology of Plants",
+        links: [
+          { label: "Watch Video 1", url: "https://www.youtube.com/watch?v=QMBGMUgAqCs" },
+          { label: "Watch Video 2", url: "https://www.youtube.com/watch?v=g2Y_IlEWXyE" }
+        ]
+      },
+      {
+        topic: "Growth and Development in Plants",
+        subject: "Biology",
+        level: "Grade 11 CBE",
+        strand: "Strand 2.0: Anatomy & Physiology of Plants",
+        links: [
+          { label: "Watch Video", url: "https://www.youtube.com/watch?v=38GHshWVC2w" }
+        ]
+      },
+      {
+        topic: "Excretion in Plants",
+        subject: "Biology",
+        level: "Grade 11 CBE",
+        strand: "Strand 2.0: Anatomy & Physiology of Plants",
+        links: [
+          { label: "Watch Video 1", url: "https://www.youtube.com/watch?v=PUsdXmt37lo" },
+          { label: "Watch Video 2", url: "https://www.youtube.com/watch?v=J0hjnC14uMM" }
+        ]
+      },
+      {
+        topic: "Reproduction in Animals",
+        subject: "Biology",
+        level: "Grade 11 CBE",
+        strand: "Strand 3.0: Anatomy & Physiology of Animals",
+        links: [
+          { label: "Watch Video", url: "https://www.youtube.com/watch?v=VtCjJXNhHss" }
+        ]
+      },
+      {
+        topic: "Growth and Development in Animals",
+        subject: "Biology",
+        level: "Grade 11 CBE",
+        strand: "Strand 3.0: Anatomy & Physiology of Animals",
+        links: [
+          { label: "Watch Video", url: "https://www.youtube.com/watch?v=KpRyoQWhFg8" }
+        ]
+      },
+      {
+        topic: "Excretion and Homeostasis in Animals",
+        subject: "Biology",
+        level: "Grade 11 CBE",
+        strand: "Strand 3.0: Anatomy & Physiology of Animals",
+        links: [
+          { label: "Watch Video", url: "https://www.youtube.com/watch?v=0YBKRjRqiHs" }
+        ]
+      },
+
+      // Grade 11 Physics
+      {
+        topic: "Fluid Flow",
+        subject: "Physics",
+        level: "Grade 11 CBE",
+        strand: "Mechanics, Fluids & Motion",
+        links: [
+          { label: "Watch Video 1 (CBE Streamlines)", url: "https://www.youtube.com/watch?v=UkJ5H7rnq3k" },
+          { label: "Watch Video 2 (Bernoulli's Principle)", url: "https://www.youtube.com/watch?v=eKEorBipbO8" },
+          { label: "Watch Video 3 (Short)", url: "https://www.youtube.com/shorts/_McE0plVTSg" }
+        ]
+      },
+      {
+        topic: "Linear Motion",
+        subject: "Physics",
+        level: "Grade 11 CBE",
+        strand: "Mechanics, Fluids & Motion",
+        links: [
+          { label: "Watch Video 1", url: "https://www.youtube.com/watch?v=ectsVyG2uMk" },
+          { label: "Watch Video 2 (Terminal Velocity)", url: "https://www.youtube.com/watch?v=k3AYX5INJ_4" }
+        ]
+      },
+      {
+        topic: "Projectile Motion",
+        subject: "Physics",
+        level: "Grade 11 CBE",
+        strand: "Mechanics, Fluids & Motion",
+        links: [
+          { label: "Watch Video 1", url: "https://www.youtube.com/watch?v=aY8z2qO44WA" },
+          { label: "Watch Video 2 (3 Methods)", url: "https://www.youtube.com/watch?v=1eRimU5befo" },
+          { label: "Watch Video 3 (Formulas)", url: "https://www.youtube.com/watch?v=8NLzuURxFwY" }
+        ]
+      },
+      {
+        topic: "Dimensional Analysis",
+        subject: "Physics",
+        level: "Grade 11 CBE",
+        strand: "Mechanics, Fluids & Motion",
+        links: [
+          { label: "Watch Video 1", url: "https://www.youtube.com/watch?v=OnkRjv-5FGA" },
+          { label: "Watch Video 2", url: "https://www.youtube.com/watch?v=PRqXKXVafEw" }
+        ]
+      },
+      {
+        topic: "Heat Transmission",
+        subject: "Physics",
+        level: "Grade 11 CBE",
+        strand: "Heat & Waves",
+        links: [
+          { label: "Watch Video 1", url: "https://www.youtube.com/watch?v=LR5bYxC4syI" },
+          { label: "Watch Video 2", url: "https://www.youtube.com/watch?v=bRZwzy0xvhM" }
+        ]
+      },
+      {
+        topic: "Refraction of Light",
+        subject: "Physics",
+        level: "Grade 11 CBE",
+        strand: "Heat & Waves",
+        links: [
+          { label: "Watch Video 1", url: "https://www.youtube.com/watch?v=ON1QGqB6vxg" },
+          { label: "Watch Video 2 (Snell's Law)", url: "https://www.youtube.com/watch?v=ohQheheySDw" },
+          { label: "Watch Video 3 (Total Internal Reflection)", url: "https://www.youtube.com/watch?v=a20C08qmC_o" }
+        ]
+      },
+      {
+        topic: "Electromagnetic Waves",
+        subject: "Physics",
+        level: "Grade 11 CBE",
+        strand: "Heat & Waves",
+        links: [
+          { label: "Watch Video 1", url: "https://www.youtube.com/watch?v=DWiZTLtQc3w" },
+          { label: "Watch Video 2 (EM Spectrum)", url: "https://www.youtube.com/watch?v=pj_ya0e20vE" },
+          { label: "Watch Video 3 (Properties)", url: "https://www.youtube.com/watch?v=uD-HhwKP06o" }
+        ]
+      },
+      {
+        topic: "Thermionic Emission and its Application",
+        subject: "Physics",
+        level: "Grade 11 CBE",
+        strand: "Electricity, Magnetism & Electronics",
+        links: [
+          { label: "Watch Video 1 (Electron Gun)", url: "https://www.youtube.com/watch?v=tYCET6vYdYk" },
+          { label: "Watch Video 2", url: "https://www.youtube.com/watch?v=PjLwBQTMNMo" }
+        ]
+      },
+      {
+        topic: "Capacitors",
+        subject: "Physics",
+        level: "Grade 11 CBE",
+        strand: "Electricity, Magnetism & Electronics",
+        links: [
+          { label: "Watch Video 1 (How They Work)", url: "https://www.youtube.com/watch?v=X4EUwTwZ110" },
+          { label: "Watch Video 2 (Series & Parallel)", url: "https://www.youtube.com/watch?v=zaT4JorVUz0" },
+          { label: "Watch Video 3 (Equivalent Capacitance)", url: "https://www.youtube.com/watch?v=PPhSmZ6w9WY" }
+        ]
+      },
+      {
+        topic: "Magnetic Effect of Electric Current",
+        subject: "Physics",
+        level: "Grade 11 CBE",
+        strand: "Electricity, Magnetism & Electronics",
+        links: [
+          { label: "Watch Video 1", url: "https://www.youtube.com/watch?v=LnWOfR8LITI" },
+          { label: "Watch Video 2 (Force on a Wire)", url: "https://www.youtube.com/watch?v=nv28Cp-ILJ0" },
+          { label: "Watch Video 3 (3D Animation)", url: "https://www.youtube.com/watch?v=1M2Gxc4EaFw" }
+        ]
+      },
+      {
+        topic: "Diodes",
+        subject: "Physics",
+        level: "Grade 11 CBE",
+        strand: "Electricity, Magnetism & Electronics",
+        links: [
+          { label: "Watch Video 1 (PN Junction Basics)", url: "https://www.youtube.com/watch?v=Fwj_d3uO5g8" },
+          { label: "Watch Video 2 (Quick Intro)", url: "https://www.youtube.com/watch?v=YIpMApW9Q_o" }
+        ]
+      },
+      {
+        topic: "Physics of Wind Formation",
+        subject: "Physics",
+        level: "Grade 11 CBE",
+        strand: "Atmosphere & Space",
+        links: [
+          { label: "Watch Video 1 (Coriolis Effect)", url: "https://www.youtube.com/watch?v=HIyBpi7B-dE" },
+          { label: "Watch Video 2", url: "https://www.youtube.com/watch?v=A__JQYskR4Q" }
+        ]
+      },
+      {
+        topic: "Introduction to Rockets",
+        subject: "Physics",
+        level: "Grade 11 CBE",
+        strand: "Atmosphere & Space",
+        links: [
+          { label: "Watch Video 1 (Rocket Fluid Dynamics)", url: "https://www.youtube.com/watch?v=MfAcMJbflCY" },
+          { label: "Watch Video 2", url: "https://www.youtube.com/watch?v=5qvq668aWwE" }
+        ]
+      }
+    ];
+
+    var activeSubject = "All";
+
+    function setFilter(subject, btn) {
+      activeSubject = subject;
+      var buttons = document.querySelectorAll(".filter-btn");
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].classList.remove("active");
+      }
+      if (btn) {
+        btn.classList.add("active");
+      }
+      render();
+    }
+
+    function clearSearch() {
+      var input = document.getElementById("searchInput");
+      input.value = "";
+      render();
+    }
+
+    function copyLink(url, btn) {
+      var original = btn.textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function() {
+          btn.textContent = "Copied!";
+          setTimeout(function() { btn.textContent = original; }, 1400);
+        }).catch(function() {
+          fallbackCopy(url, btn, original);
+        });
+      } else {
+        fallbackCopy(url, btn, original);
+      }
+    }
+
+    function fallbackCopy(url, btn, original) {
+      var temp = document.createElement("textarea");
+      temp.value = url;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand("copy");
+        btn.textContent = "Copied!";
+      } catch (e) {
+        btn.textContent = "Press & hold Watch link";
+      }
+      document.body.removeChild(temp);
+      setTimeout(function() { btn.textContent = original; }, 1600);
+    }
+
+    function render() {
+      var input = document.getElementById("searchInput");
+      var grid = document.getElementById("videoGrid");
+      var statsLabel = document.getElementById("statsLabel");
+      var query = (input.value || "").trim().toLowerCase();
+
+      var filtered = [];
+      for (var i = 0; i < topics.length; i++) {
+        var item = topics[i];
+        var matchesSubject = (activeSubject === "All") || (item.subject === activeSubject);
+        var searchable = (item.topic + " " + item.subject + " " + item.level + " " + item.strand).toLowerCase();
+        var matchesQuery = (!query) || (searchable.indexOf(query) !== -1);
+        if (matchesSubject && matchesQuery) {
+          filtered.push(item);
+        }
+      }
+
+      statsLabel.textContent = "Showing " + filtered.length + " of " + topics.length + " topics";
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="empty-state">No topics matched "<strong>' + input.value + '</strong>". Try another keyword or tap All.</div>';
+        return;
+      }
+
+      var html = "";
+      for (var j = 0; j < filtered.length; j++) {
+        var card = filtered[j];
+        var levelClass = card.level.indexOf("10") !== -1 ? "g10" : (card.level.indexOf("11") !== -1 ? "g11" : "math");
+        var buttonsHtml = "";
+
+        for (var k = 0; k < card.links.length; k++) {
+          var link = card.links[k];
+          var altClass = k > 0 ? " alt" : "";
+          buttonsHtml += '<a class="watch-btn' + altClass + '" href="' + link.url + '" target="_blank" rel="noopener noreferrer">▶ ' + link.label + '</a>';
+        }
+
+        html +=
+          '<div class="card">' +
+            '<div>' +
+              '<div class="badges">' +
+                '<span class="badge">' + card.subject + '</span>' +
+                '<span class="badge ' + levelClass + '">' + card.level + '</span>' +
+              '</div>' +
+              '<h2>' + card.topic + '</h2>' +
+              '<div class="strand">' + card.strand + '</div>' +
+            '</div>' +
+            '<div class="btn-group">' +
+              buttonsHtml +
+              '<button class="copy-btn" type="button" onclick="copyLink(\'' + card.links[0].url + '\', this)">Copy Primary Link</button>' +
+            '</div>' +
+          '</div>';
+      }
+
+      grid.innerHTML = html;
+    }
+
+    render();
+  </script>
+</body>
+</html>
