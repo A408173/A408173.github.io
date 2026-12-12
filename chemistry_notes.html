@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document Viewer</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 16px;
+      background-color: #2c2c2c; /* Dark background makes white documents easier to read */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .document-container {
+      width: 100%;
+      max-width: 850px; /* Keeps pages readable on larger screens */
+      display: flex;
+      flex-direction: column;
+      gap: 20px; /* Space between each document page */
+    }
+    .page-card {
+      background: white;
+      border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+      width: 100%;
+    }
+    .page-header {
+      background-color: #f1f1f1;
+      color: #444;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: bold;
+      border-bottom: 1px solid #ddd;
+    }
+    .page-card img {
+      width: 100%;       /* Stretches to fit screen width cleanly */
+      height: auto;      /* Keeps original proportions without cutting anything off */
+      display: block;    /* Removes extra gap below image */
+    }
+  .tracker-container {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  border: 1px solid #ddd;
+}
+.progress-bar-bg {
+  width: 100%;
+  height: 12px;
+  background-color: #e0e0e0;
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 10px 0 15px 0;
+}
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background-color: #28a745;
+  transition: width 0.3s ease;
+}
+.topic-list {
+  list-style: none;
+  padding: 0;
+}
+.topic-list li {
+  margin: 8px 0;
+  font-size: 16px;
+}
+
+  </style>
+</head>
+<body>
+  <div class="tracker-container">
+  <h3>Syllabus Progress: <span id="progress-text">0%</span></h3>
+  <div class="progress-bar-bg">
+    <div id="progress-fill" class="progress-bar-fill"></div>
+  </div>
+
+  <ul class="topic-list">
+    <li><label><input type="checkbox" class="topic-check" data-topic="bio-1"> Sub-strand 1: Intro to Chemistry </label></li>
+    <li><label><input type="checkbox" class="topic-check" data-topic="bio-2"> Sub-strand 2: The Atom</label></li>
+    <li><label><input type="checkbox" class="topic-check" data-topic="bio-3"> Sub-srand 3: The periodic table</label></li>
+    <li><label><input type="checkbox" class="topic-check" data-topic="bio-4"> Sub-strand 4: Chemical bonding</label></li>
+    <li><label><input type="checkbox" class="topic-check" data-topic="bio-1"> Sub-strand 5: Periodicity </label></li>
+    <li><label><input type="checkbox" class="topic-check" data-topic="bio-2"> Sub-strand 2: Acids and Bases</label></li>
+    <li><label><input type="checkbox" class="topic-check" data-topic="bio-3"> Sub-srand 3: Into to salts</label></li>
+  </ul>
+</div>
+<a href="grade10.html">← Go back</a>
+  <div class="document-container" id="documentViewer"></div>
+
+  <script>
+    // 1. Add your image file names or URLs in order here
+    const images = [
+      "c2.jpg",
+      "c3.jpg",
+      "c4.jpg",
+      "c5.jpg",
+      "c6.jpg",
+      "c7.jpg",
+      "c8.jpg",
+      "c9.jpg",
+      "c10.jpg",
+      "c11.jpg",
+      "c12.jpg",
+      "c13.jpg",
+      "c14.jpg",
+      "c15.jpg",
+      "c16.jpg",
+      "c17.jpg",
+      "c18.jpg",
+      "c19.jpg",
+      "c20.jpg",
+      "c21.jpg",
+      "c22.jpg",
+      "c23.jpg",
+      "c24.jpg",
+      "c25.jpg",
+      "c26.jpg",
+      "c27.jpg",
+      "c28.jpg",
+      "c29.jpg",
+      "c30.jpg",
+      "c31.jpg",
+      "c32.jpg",
+      "c33.jpg",
+      "c34.jpg",
+      "c35.jpg",
+      "c36.jpg",
+      "c37.jpg",
+      "c38.jpg",
+      "c39.jpg",
+    ];
+
+    const viewer = document.getElementById("documentViewer");
+
+    images.forEach((src, index) => {
+      // Create a card for each page
+      const card = document.createElement("div");
+      card.className = "page-card";
+
+      // Add a small page number label at the top of each photo
+      const header = document.createElement("div");
+      header.className = "page-header";
+      header.textContent = `Page ${index + 1} of ${images.length}`;
+
+      // Add the full image
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = `Document Page ${index + 1}`;
+      img.loading = "lazy"; // Loads smoothly as you scroll down
+
+      card.appendChild(header);
+      card.appendChild(img);
+      viewer.appendChild(card);
+    });
+  // --- 2. SYLLABUS PROGRESS TRACKER ---
+const checkboxes = document.querySelectorAll('.topic-check');
+
+function updateProgress() {
+  if (checkboxes.length === 0) return;
+
+  let checkedCount = 0;
+  checkboxes.forEach(box => {
+    const topicId = box.getAttribute('data-topic');
+    if (box.checked) {
+      checkedCount++;
+      localStorage.setItem(topicId, 'true');
+    } else {
+      localStorage.removeItem(topicId);
+    }
+  });
+
+  const percentage = Math.round((checkedCount / checkboxes.length) * 100);
+  document.getElementById('progress-text').textContent = percentage + '%';
+  document.getElementById('progress-fill').style.width = percentage + '%';
+}
+
+// Load saved progress when page opens
+checkboxes.forEach(box => {
+  const topicId = box.getAttribute('data-topic');
+  if (localStorage.getItem(topicId) === 'true') {
+    box.checked = true;
+  }
+  box.addEventListener('change', updateProgress);
+});
+
+updateProgress();
+
+  </script>
+
+</body>
+</html>
