@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Examination Center</title>
+  <!-- jsPDF Library for client-side PDF generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-hover: #1d4ed8;
+      --whatsapp: #16a34a;
+      --whatsapp-hover: #15803d;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
+    .container { max-width: 720px; margin: 0 auto; }
+
+    .header {
+      background: var(--primary);
+      color: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 12px rgba(30, 64, 175, 0.15);
+    }
+    .header h1 { margin: 0 0 6px; font-size: 1.4rem; }
+    .header p { margin: 0; opacity: 0.9; font-size: 0.9rem; }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+    .card h2 { margin: 0 0 14px; font-size: 1.1rem; color: var(--primary); border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+
+    .field { display: flex; flex-direction: column; margin-bottom: 12px; }
+    label { font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; color: #334155; }
+    input, textarea, select {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus, textarea:focus { border-color: var(--primary); }
+
+    .upload-box {
+      border: 2px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 24px 16px;
+      text-align: center;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .upload-box:hover { background: #eff6ff; border-color: var(--primary); }
+    .upload-box input { display: none; }
+
+    .page-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .page-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 10px;
+      border-radius: 8px;
+    }
+     
+    .page-thumb {
+      width: 56px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+    }
+    .page-info { flex: 1; min-width: 0; }
+    .page-title { font-weight: 700; font-size: 0.9rem; color: var(--primary); }
+    .page-name { font-size: 0.8rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .page-actions { display: flex; gap: 6px; }
+    .icon-btn {
+      background: #e2e8f0;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .icon-btn:hover { background: #cbd5e1; }
+    .icon-btn.del { background: #fee2e2; color: #b91c1c; }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+      transition: transform 0.1s, background 0.2s;
+    }
+    .btn:active { transform: scale(0.99); }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-whatsapp { background: var(--whatsapp); color: white; }
+    .btn-whatsapp:hover { background: var(--whatsapp-hover); }
+    .btn-secondary { background: #e2e8f0; color: #1e293b; }
+
+    .status-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 10px;
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      color: #065f46;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Student Examination Center</h1>
+      <p>Upload your workings in order, generate your official PDF script, and send it to your teacher.</p>
+    </div>
+
+    <!-- Step 1: Student Details -->
+    <div class="card">
+      <h2>1. Student & Examination Details</h2>
+      <div class="grid">
+        <div class="field">
+          <label for="fullName">Student Full Name *</label>
+          <input type="text" id="fullName" placeholder="e.g. Jane Wanjiku" required />
+        </div>
+        <div class="field">
+          <label for="grade">Grade / Class *</label>
+          <input type="text" id="grade" placeholder="e.g. Form 4 / Grade 11" required />
+        </div>
+        <div class="field">
+          <label for="subject">Subject *</label>
+          <input type="text" id="subject" placeholder="e.g. Mathematics" required />
+        </div>
+        <div class="field">
+          <label for="examTitle">Examination Title *</label>
+          <input type="text" id="examTitle" placeholder="e.g. End of Term 3 Exam" required />
+        </div>
+        <div class="field">
+          <label for="paperSection">Paper or Section</label>
+          <input type="text" id="paperSection" placeholder="e.g. Paper 1 - Section B" />
+        </div>
+        <div class="field">
+          <label for="teacherPhone">Teacher's WhatsApp Number (with country code)</label>
+          <input type="tel" id="teacherPhone" placeholder="e.g. 254712345678" />
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:0;">
+        <label for="studentNote">Optional Message to Teacher</label>
+        <textarea id="studentNote" rows="2" placeholder="Any notes about your submission..."></textarea>
+      </div>
+    </div>
+
+    <!-- Step 2: Upload & Order Workings -->
+    <div class="card">
+      <h2>2. Upload & Arrange Workings (Page by Page)</h2>
+      <label class="upload-box" for="photoInput">
+        <strong>+ Tap to Select Photos of Your Workings</strong><br />
+        <span style="font-size: 0.85rem; color: #64748b;">You can select multiple photos at once and reorder them below</span>
+        <input type="file" id="photoInput" accept="image/*" multiple />
+      </label>
+
+      <div id="pageList" class="page-list"></div>
+    </div>
+
+    <!-- Step 3: Generate & Send -->
+    <div class="card">
+      <h2>3. Prepare & Send Submission</h2>
+      <button class="btn btn-primary" id="prepareBtn" onclick="preparePDF()">
+        📄 Prepare Ordered PDF Submission
+      </button>
+
+      <div id="readySection" style="display:none; margin-top: 12px;">
+        <div class="status-box" style="display:block;" id="statusText"></div>
+
+        <button class="btn btn-whatsapp" onclick="sendViaWhatsApp()">
+          📲 Send PDF via WhatsApp
+        </button>
+
+        <button class="btn btn-secondary" onclick="downloadGeneratedPDF()">
+          ⬇️ Download PDF Copy to Device
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let pages = []; // Stores { id, name, dataUrl }
+    let generatedPdfBlob = null;
+    let generatedFileName = "";
+    let lastSubmissionRecord = null;
+
+    const photoInput = document.getElementById("photoInput");
+    const pageList = document.getElementById("pageList");
+
+    photoInput.addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files);
+      for (const file of files) {
+        const dataUrl = await readFileAsDataURL(file);
+        pages.push({
+          id: Date.now() + Math.random(),
+          name: file.name,
+          dataUrl
+        });
+      }
+      photoInput.value = "";
+      renderPages();
+    });
+
+    function readFileAsDataURL(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => resolve(e.target.result);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderPages() {
+      pageList.innerHTML = "";
+      pages.forEach((page, index) => {
+        const div = document.createElement("div");
+        div.className = "page-item";
+        div.innerHTML = `
+          <img src="${page.dataUrl}" class="page-thumb" alt="Page ${index + 1}" />
+          <div class="page-info">
+            <div class="page-title">Page ${index + 1} (PDF Page ${index + 2})</div>
+            <div class="page-name">${page.name}</div>
+          </div>
+          <div class="page-actions">
+            <button class="icon-btn" onclick="movePage(${index}, -1)" ${index === 0 ? "disabled" : ""}>↑</button>
+            <button class="icon-btn" onclick="movePage(${index}, 1)" ${index === pages.length - 1 ? "disabled" : ""}>↓</button>
+            <button class="icon-btn del" onclick="removePage(${index})">✕</button>
+          </div>
+        `;
+        pageList.appendChild(div);
+      });
+    }
+
+    function movePage(index, direction) {
+      const newIndex = index + direction;
+      if (newIndex < 0 || newIndex >= pages.length) return;
+      const temp = pages[index];
+      pages[index] = pages[newIndex];
+      pages[newIndex] = temp;
+      renderPages();
+    }
+
+    function removePage(index) {
+      pages.splice(index, 1);
+      renderPages();
+    }
+
+    function loadImage(src) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.src = src;
+      });
+    }
+
+    async function preparePDF() {
+      const fullName = document.getElementById("fullName").value.trim();
+      const grade = document.getElementById("grade").value.trim();
+      const subject = document.getElementById("subject").value.trim();
+      const examTitle = document.getElementById("examTitle").value.trim();
+      const paperSection = document.getElementById("paperSection").value.trim() || "N/A";
+      const studentNote = document.getElementById("studentNote").value.trim() || "None";
+
+      if (!fullName || !grade || !subject || !examTitle) {
+        alert("Please fill in Student Name, Grade, Subject, and Examination Title.");
+        return;
+      }
+      if (pages.length === 0) {
+        alert("Please upload at least one photograph of your workings.");
+        return;
+      }
+
+      const btn = document.getElementById("prepareBtn");
+      btn.textContent = "⏳ Building Ordered PDF...";
+      btn.disabled = true;
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+      const submissionDate = new Date().toLocaleString();
+      const submissionId = "SUB-" + Math.floor(100000 + Math.random() * 900000);
+
+      // --- COVER PAGE ---
+      doc.setFillColor(30, 64, 175);
+      doc.rect(0, 0, 210, 42, "F");
+      doc.setTextColor(255, 255, 255);
+      doc.setFontSize(20);
+      doc.setFont("helvetica", "bold");
+      doc.text("EXAMINATION SUBMISSION COVER SHEET", 15, 22);
+      doc.setFontSize(11);
+      doc.setFont("helvetica", "normal");
+      doc.text(`Submission ID: ${submissionId}  |  Total Workings Pages: ${pages.length}`, 15, 33);
+
+      doc.setTextColor(15, 23, 42);
+      doc.setFontSize(12);
+      let y = 60;
+      const details = [
+        ["Student Full Name:", fullName],
+        ["Grade / Class:", grade],
+        ["Subject:", subject],
+        ["Examination Title:", examTitle],
+        ["Paper / Section:", paperSection],
+        ["Submission Date:", submissionDate],
+        ["Total Pages:", `${pages.length + 1} (1 Cover + ${pages.length} Workings)`],
+        ["Student Message:", studentNote]
+      ];
+
+      details.forEach(([label, val]) => {
+        doc.setFont("helvetica", "bold");
+        doc.text(label, 15, y);
+        doc.setFont("helvetica", "normal");
+        const splitVal = doc.splitTextToSize(val, 125);
+        doc.text(splitVal, 68, y);
+        y += Math.max(10, splitVal.length * 7);
+      });
+
+      doc.setDrawColor(203, 213, 225);
+      doc.line(15, y + 6, 195, y + 6);
+      doc.setFontSize(10);
+      doc.setTextColor(100, 116, 139);
+      doc.text("All following pages are arranged in the exact sequence submitted by the student.", 15, y + 15);
+
+      // --- WORKINGS PAGES ---
+      for (let i = 0; i < pages.length; i++) {
+        doc.addPage();
+        // Header bar on each page
+        doc.setFontSize(9);
+        doc.setTextColor(100, 116, 139);
+        doc.text(`${fullName} | ${subject} - ${examTitle}`, 12, 10);
+        doc.text(`Workings Page ${i + 1} of ${pages.length}`, 165, 10);
+
+        const img = await loadImage(pages[i].dataUrl);
+        const pageW = 186;
+        const pageH = 268;
+        const ratio = Math.min(pageW / img.width, pageH / img.height);
+        const w = img.width * ratio;
+        const h = img.height * ratio;
+        const x = (210 - w) / 2;
+
+        doc.addImage(pages[i].dataUrl, "JPEG", x, 15, w, h, undefined, "FAST");
+      }
+
+      generatedPdfBlob = doc.output("blob");
+      const safeName = fullName.replace(/[^a-z0-9]/gi, "_");
+      const safeSubj = subject.replace(/[^a-z0-9]/gi, "_");
+      generatedFileName = `${safeName}_${safeSubj}_${submissionId}.pdf`;
+
+      // Save record to localStorage so Teacher Dashboard on the same browser updates automatically
+      lastSubmissionRecord = {
+        id: submissionId,
+        fullName,
+        grade,
+        subject,
+        examTitle,
+        paperSection,
+        submissionDate,
+        pageCount: pages.length,
+        studentNote,
+        fileName: generatedFileName,
+        pdfDataUrl: doc.output("datauristring"),
+        status: "Submitted",
+        score: ""
+      };
+
+      saveToTeacherStorage(lastSubmissionRecord);
+
+      document.getElementById("statusText").innerHTML = `
+        <strong>✅ PDF Ready!</strong> (${pages.length + 1} pages total)<br/>
+        File: <code>${generatedFileName}</code><br/>
+        Tap <strong>Send PDF via WhatsApp</strong> below to send it directly to your teacher.
+      `;
+      document.getElementById("readySection").style.display = "block";
+      btn.textContent = "🔄 Re-Generate PDF";
+      btn.disabled = false;
+    }
+
+    function saveToTeacherStorage(record) {
+      try {
+        const existing = JSON.parse(localStorage.getItem("exam_submissions_db") || "[]");
+        existing.unshift(record);
+        localStorage.setItem("exam_submissions_db", JSON.stringify(existing));
+      } catch (err) {
+        console.warn("Storage full for large inline PDF, metadata saved without inline blob.");
+        const slimRecord = { ...record, pdfDataUrl: null };
+        const existing = JSON.parse(localStorage.getItem("exam_submissions_db") || "[]");
+        existing.unshift(slimRecord);
+        localStorage.setItem("exam_submissions_db", JSON.stringify(existing));
+      }
+    }
+
+    function downloadGeneratedPDF() {
+      if (!generatedPdfBlob) return;
+      const url = URL.createObjectURL(generatedPdfBlob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = generatedFileName;
+      a.click();
+    }
+
+    async function sendViaWhatsApp() {
+      if (!generatedPdfBlob || !lastSubmissionRecord) return;
+
+      const r = lastSubmissionRecord;
+      const messageText =
+        `*EXAMINATION SUBMISSION*\n` +
+        `ID: ${r.id}\n` +
+        `Student: ${r.fullName}\n` +
+        `Grade: ${r.grade}\n` +
+        `Subject: ${r.subject}\n` +
+        `Exam: ${r.examTitle} (${r.paperSection})\n` +
+        `Pages: ${r.pageCount} workings pages\n` +
+        `Date: ${r.submissionDate}`;
+
+      const pdfFile = new File([generatedPdfBlob], generatedFileName, { type: "application/pdf" });
+
+      // 1. Mobile Native Share Sheet (attaches PDF directly so user selects WhatsApp -> Teacher -> Send)
+      if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+        try {
+          await navigator.share({
+            title: `${r.fullName} - ${r.subject} Exam`,
+            text: messageText,
+            files: [pdfFile]
+          });
+          return;
+        } catch (err) {
+          console.log("Share cancelled or fallback triggered:", err);
+        }
+      }
+
+      // 2. Desktop / Fallback: Download PDF + Open WhatsApp chat with prefilled details
+      downloadGeneratedPDF();
+      const rawPhone = document.getElementById("teacherPhone").value.replace(/\D/g, "");
+      const waUrl = rawPhone
+        ? `https://wa.me/${rawPhone}?text=${encodeURIComponent(messageText + "\n\n(Please see attached PDF: " + generatedFileName + ")")}`
+        : `https://wa.me/?text=${encodeURIComponent(messageText + "\n\n(Please see attached PDF: " + generatedFileName + ")")}`;
+
+      alert("Your PDF has been downloaded! WhatsApp will now open—simply attach the downloaded PDF and press Send.");
+      window.open(waUrl, "_blank");
+    }
+  </script>
+</body>
+</html>
